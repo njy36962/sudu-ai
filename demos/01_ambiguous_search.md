@@ -19,14 +19,14 @@ Multiple products matched 'cable gland pg16'. Please pick one by number or ID:
 *Tools called:* `get_product_details({'product_id': 'P-0018'})`
 
 **Agent:**
-**Product Details:**
+Here are the details for the **Cable Gland PG16** (Brass):
+
 - **ID:** P-0018
 - **Code:** CBL-GLD-PG16-BR
-- **Name:** Cable Gland PG16
 - **Category:** Cables & Wiring
 - **Description:** Brass cable gland, PG16 thread, nickel plated, IP68.
 - **Price:** MYR 1.55 per PCS
-- **Stock:** 350 PCS (In Stock)
+- **Stock:** 350 PCS (In stock)
 
 ---
 

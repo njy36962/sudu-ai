@@ -7,8 +7,8 @@
 **Agent:**
 I have successfully added the following items to your shortlist:
 
-1. **Hex Bolt M12 x 50mm** (Product ID: `P-0001`) – Quantity: 5
-2. **Hex Nut M12** (Product ID: `P-0004`) – Quantity: 3
+1. **Hex Bolt M12 x 50mm** (ID: `P-0001`) — Quantity: 5
+2. **Hex Nut M12** (ID: `P-0004`) — Quantity: 3
 
 ---
 
@@ -17,7 +17,8 @@ I have successfully added the following items to your shortlist:
 *Tools called:* `add_to_shortlist({'product_id': 'P-0001', 'quantity': 2})`
 
 **Agent:**
-I have successfully updated your shortlist by adding 2 more of **Hex Bolt M12 x 50mm** (Product ID: `P-0001`).
+I have added 2 more of **Hex Bolt M12 x 50mm** (ID: `P-0
+001`) to your shortlist.
 
 ---
 
@@ -26,22 +27,22 @@ I have successfully updated your shortlist by adding 2 more of **Hex Bolt M12 x 
 *Tools called:* `get_shortlist({})`
 
 **Agent:**
-Here is your current shortlist:
+Here is the current contents of your shortlist:
 
-* **Hex Bolt M12 x 50mm** (`P-0001` / `FST-HB-M12X50`)
-  * Quantity: 7 PCS
-  * Unit Price: MYR 1.85
-  * Line Total: MYR 12.95
+1. **Hex Bolt M12 x 50mm** (`P-0001` / `FST-HB-M12X50`)
+   - Quantity: 7 PCS
+   - Unit Price: MYR 1.85
+   - Line Total: MYR 12.95
 
-* **Hex Nut M12** (`P-0004` / `FST-HN-M12`)
-  * Quantity: 3 PCS
-  * Unit Price: MYR 0.35
-  * Line Total: MYR 1.05
+2. **Hex Nut M12** (`P-0004` / `FST-HN-M12`)
+   - Quantity: 3 PCS
+   - Unit Price: MYR 0.35
+   - Line Total: MYR 1.05
 
 ---
-* **Total Distinct Items:** 2
-* **Total Quantity:** 10
-* **Running Subtotal:** MYR 14.00
+- **Total Distinct Items:** 2
+- **Total Quantity:** 10 units
+- **Subtotal:** MYR 14.00
 
 ---
 

@@ -1,62 +1,79 @@
-# Product Catalog — starter kit
+# Product Catalog Research Agent
 
-This repo gives you the data layer for the pre-task. You build the agent on top
-of it.
+Conversational catalog research agent built with `langchain==1.0.4` (`create_agent`) and `langgraph==1.0.3` on top of the read-only `CatalogService` and `data/products.json`.
 
-**The task itself is on the brief you were sent.** This README covers only what
-is in the box.
+## Setup
 
-```
-data/products.json     63 products, 10 categories
-catalog/service.py     the catalog backend your agent calls
-eval/queries.json      20 query -> expected product pairs, for section 5
+Requires Python 3.10+.
+
+```bash
+python -m venv .venv
 ```
 
-## The catalog service
+Activate the virtual environment:
 
-```python
-from catalog import CatalogService, ProductNotFound
+- **Windows (PowerShell):**
+  ```powershell
+  .\.venv\Scripts\Activate.ps1
+  ```
+- **macOS / Linux:**
+  ```bash
+  source .venv/bin/activate
+  ```
 
-svc = CatalogService()
+Install dependencies:
 
-svc.search("hex bolt")                        # ranked rows
-svc.search("cable", category="Cables & Wiring", limit=5, offset=0)
-await svc.search_async("cable")               # same, for async callers
-svc.get_product("P-0001")                     # one row, raises ProductNotFound
-svc.list_categories()                         # every category in the data
-svc.all_products()                            # the whole catalog
+```bash
+pip install -r requirements.txt
 ```
 
-`search()` ranks on name, code and description with simple keyword overlap.
-That is all it does. The hybrid scoring, confidence thresholds and
-disambiguation the task asks for are yours to build on top — do not expect this
-layer to do them for you.
+Configure environment variables:
 
-## Product schema
+```bash
+cp .env.example .env
+```
 
-| field | notes |
-|---|---|
-| `id` | string, stable, the primary key |
-| `code` | the SKU as entered by the merchandising team |
-| `name` | the display name |
-| `category` | free text |
-| `description` | free text, length varies a lot |
-| `price` | number, or `null` |
-| `currency` | ISO code |
-| `uom` | unit of measure — `PCS`, `MTR`, `BOX`, `SET`, `ROL`, `PRS` |
-| `stock` | number, or `null` |
+Edit `.env` and set your API key for the selected provider (`gemini` by default, or `groq` / `openrouter`):
 
-## Before you build on it
+```env
+LLM_PROVIDER=gemini
+LLM_MODEL=gemini-2.5-flash
+GOOGLE_API_KEY=your_google_api_key_here
+```
 
-This is a real catalog export and it is supplied as-is. **Treat
-`CatalogService` the way you would treat a third-party API you did not write
-and cannot patch:** verify that it does what its signature says before you build
-a feature on top of it, and say in your write-up what you verified and how.
+*(Local embeddings use `fastembed` with `BAAI/bge-small-en-v1.5` and download automatically on first run.)*
 
-Do not edit `data/products.json` or `catalog/service.py`. If something in either
-one looks wrong to you, that is a finding — put it in the write-up.
+## Run
 
-## Requirements
+Start the interactive CLI:
 
-Python 3.10+. The data layer itself has no third-party dependencies; add
-whatever your agent needs to your own `requirements.txt`.
+```bash
+python cli.py
+```
+
+Run the 20-query hybrid search evaluation (`eval/queries.json`):
+
+```bash
+python scripts/run_eval.py
+```
+
+Run the automated test suite:
+
+```bash
+pytest -v
+```
+
+Re-record the 3 live demo transcripts under `demos/`:
+
+```bash
+python scripts/run_demos.py
+```
+
+## Project layout
+
+- `catalog/service.py`, `data/products.json` — read-only starter kit (unmodified)
+- `product_agent/` — boundary adapter, hybrid search, `AgentState` + `add_shortlist_items` reducer, 2,000-char formatter, 4 tools, middleware, and `create_agent` wiring
+- `scripts/` — evaluation (`run_eval.py`) and demo transcript generator (`run_demos.py`)
+- `tests/` — unit and behavior tests
+- `demos/` — recorded transcripts and `demo-video.mp4`
+- `WRITEUP.md` — technical write-up
